@@ -716,7 +716,7 @@ async function savePdf(){const b=$('#pdf'),note=$('#pdfn');b.disabled=true;b.tex
 }
 function profile(){const p=S.profile;
  $('#layer').innerHTML=`<div class="sheet"><div class="sh"><div class="shtop"><button class="x" id="cl" aria-label="Close">✕</button></div>
-  <div style="text-align:center;margin-top:10px"><div style="display:flex;justify-content:center">${avatar(p,140)}</div><h2 style="font-size:30px;margin-top:12px">${esc(((p.first||p.name)+' '+(p.last||'')).trim())}</h2><p class="note">${esc(p.email||'')}${p.sid?' · ID '+esc(p.sid):''}</p><p style="color:var(--mute)">${allXp()} XP across ${QUESTS.length} quests</p></div>
+  <div style="text-align:center;margin-top:10px"><div style="display:flex;justify-content:center">${avatar(p,140)}</div><h2 style="font-size:30px;margin-top:12px">${esc(((p.first||p.name)+' '+(p.last||'')).trim())}</h2><p class="note">${esc(p.email||'')}${p.sid?' · ID '+esc(p.sid):''}</p><p style="color:var(--mute)">${allXp()} XP</p></div>
   <button class="btn ghost" id="ed">${p.maky?'Make my own avatar':'Edit my avatar'}</button>${p.maky?'':`<button class="btn ghost" id="mk">Use the default avatar</button>`}</div></div>`;
  $('#cl').onclick=close;
  $('#ed').onclick=()=>{draft={skin:1,hairC:0,hair:0,shirt:0,acc:0,bg:1,email:'',...p,maky:false,_edit:true};S.profile=null;$('#layer').innerHTML='';onboard()};
