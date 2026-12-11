@@ -29,4 +29,4 @@ This repo is private. The St. Thomas-branded certificate version is kept out of 
 
 ## Not done yet
 
-- It isn't deployed, and quest.samaky.co doesn't point here yet.
+- Hosting: GitHub Pages from the `main` branch, at quest.samaky.co (the `CNAME` file sets the address).
