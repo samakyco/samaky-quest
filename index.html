@@ -424,7 +424,7 @@ function saveBox(){return `<div class="foot"><h3>Your progress is saved</h3><p>$
  <label class="row" style="cursor:pointer;font-weight:700"><input type="checkbox" id="dmo" ${S.demo?'checked':''} style="width:22px;height:22px"> Demo mode (adds a "Fill this stage" button)</label>
  ${S.active?`<button class="btn ghost sm red" id="rs1">Start this quest over</button>`:''}<button class="btn ghost sm red" id="rsa">Start everything over</button><p class="note" id="rsn"></p></div>`}
 function wireSave(){
- $('#dmo').onchange=e=>{S.demo=e.target.checked;save();toast(S.demo?'Demo mode on':'Demo mode off')};
+ $('#dmo').onchange=e=>{S.demo=e.target.checked;save();const y=scrollY;render();scrollTo(0,y);toast(S.demo?'Demo mode on: use Complete everything at the top':'Demo mode off')};
  const arm=(b,msg,fn)=>{let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='Tap again to confirm';$('#rsn').textContent=msg;return}fn()}};
  if($('#rs1'))arm($('#rs1'),`This clears your answers and XP for the ${Q().name} only.`,()=>{S.q[S.active]=blankQ();save();render();toast('Quest reset')});
  arm($('#rsa'),'This clears all three quests and your avatar on this device.',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
