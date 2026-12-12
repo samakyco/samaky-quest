@@ -190,7 +190,7 @@ textarea:focus,input:focus{border-color:var(--g);outline:none}
 .prep{padding:16px 18px}.prep h3{font-size:19px;margin:0 0 6px}.prep ul{margin:0 0 12px;padding-left:20px;line-height:1.5}.prep li{margin:4px 0}
 .prep .when{display:flex;gap:10px;align-items:flex-start;background:#f3f7f1;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}.prep .when svg{flex:none;margin-top:2px;color:#3E8957}
 .calb{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.calb .btn{flex:1 1 180px;text-decoration:none;text-align:center;justify-content:center;display:flex;align-items:center}
-.recimg{display:block;width:min(100%,320px);margin:6px auto 4px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.recimg{display:block;width:min(100%,320px);margin:6px auto 4px;border-radius:18px;border:2px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.10)}
 .qrs{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin:22px 0}.qrs p{margin:0;max-width:44ch}
 .ck{display:flex;flex-direction:column;gap:10px;padding:18px}.ck>*{margin:0}
 .qr{display:grid;place-items:center;background:#fff;border-radius:18px;padding:14px;margin:0 auto;width:220px;height:220px;border:2px solid var(--line)}
@@ -220,7 +220,7 @@ textarea:focus,input:focus{border-color:var(--g);outline:none}
 .vrow{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;max-width:1040px;margin:0 auto}
 .lnk{border:0;background:none;color:var(--g);font-weight:700;font-size:15px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
 .cs{padding-top:10px!important}.dots{margin:18px 0 0}.nav{padding:18px 16px 0!important}.bd{padding-top:44px!important}
-.fin2 .shtop{justify-content:space-between}
+.fin2 .shtop{justify-content:space-between;padding:24px 0 14px}
 .fhd{display:flex;align-items:center;gap:14px;background:var(--g);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 var(--gd);margin-bottom:6px}
 .fhd .fht{flex:1;min-width:0}.fhd h2{font-size:26px;margin:0;line-height:1.1}.fhd p{margin:2px 0 0;color:var(--gold);font-weight:800;font-size:16px}
 .fin2 .note.fn{margin:6px 0 0;text-align:center}.fin2 .note.fn:empty{display:none}
@@ -742,22 +742,22 @@ function wrap(c,t,x,y,w,lh){const words=t.split(' ');let line='';for(const wd of
 async function makeRecap(){const b=$('#recap'),note=$('#recn'),orig=b.innerHTML;b.disabled=true;note.textContent='Making your recap card…';
  try{const {q,n,d,p,date,full}=certData();try{await Promise.all(['italic 500 44px Fraunces','800 92px Fraunces','700 44px Outfit'].map(f=>document.fonts.load(f)))}catch(e){}await document.fonts.ready;
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f6f45');g.addColorStop(1,'#1d4a2d');c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle='rgba(100,216,139,.14)';c.beginPath();c.arc(W-80,260,300,0,7);c.fill();c.beginPath();c.arc(60,H-300,260,0,7);c.fill();
-  try{const lg=await loadImg(LOGO_SRC);const lw=360;c.save();c.filter='brightness(0) invert(1)';c.drawImage(lg,(W-lw)/2,110,lw,lw*512/2904);c.restore()}catch(e){}
-  c.textAlign='center';c.fillStyle='#F5C842';c.font='700 40px Outfit, sans-serif';c.fillText('MY QUEST RECAP',W/2,260);
-  c.fillStyle='#fff';c.font='800 92px Fraunces, Georgia, serif';wrap(c,q.name,W/2,380,900,100);
-  c.beginPath();c.arc(W/2,640,150,0,7);c.fillStyle='#fff';c.fill();
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(100,216,139,.12)';c.beginPath();c.arc(W-80,260,300,0,7);c.fill();c.beginPath();c.arc(60,H-300,260,0,7);c.fill();
+  try{const lg=await loadImg(LOGO_SRC);const lw=360;c.drawImage(lg,(W-lw)/2,110,lw,lw*512/2904)}catch(e){}
+  c.textAlign='center';c.fillStyle='#3E8957';c.font='700 40px Outfit, sans-serif';c.fillText('MY QUEST RECAP',W/2,260);
+  c.fillStyle='#1A1A1A';c.font='800 92px Fraunces, Georgia, serif';wrap(c,q.name,W/2,380,900,100);
+  c.beginPath();c.arc(W/2,640,150,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=6;c.strokeStyle='#E8E2D6';c.stroke();
   try{const im=await loadImg(LOGO[q.np]);c.save();c.beginPath();c.arc(W/2,640,150,0,7);c.clip();c.drawImage(im,W/2-126,514,252,252);c.restore()}catch(e){}
-  c.fillStyle='#fff';c.font='600 46px Outfit, sans-serif';wrap(c,n.name,W/2,870,900,56);
+  c.fillStyle='#1A1A1A';c.font='600 46px Outfit, sans-serif';wrap(c,n.name,W/2,870,900,56);
   const stats=[['2','hours volunteered'],[String(xpOf(q.id)),'XP earned'],[`${STAGES.filter(s=>d.done[s.id]).length}/${STAGES.length}`,'stages done']];
-  stats.forEach(([v,l],k)=>{const x=W/2+(k-1)*320,y=1010;c.fillStyle='rgba(255,255,255,.1)';c.beginPath();c.roundRect(x-140,y,280,210,32);c.fill();
-   c.fillStyle='#F5C842';c.font='800 92px Fraunces, Georgia, serif';c.fillText(v,x,y+112);c.fillStyle='#fff';c.font='500 32px Outfit, sans-serif';c.fillText(l,x,y+170)});
+  stats.forEach(([v,l],k)=>{const x=W/2+(k-1)*320,y=1010;c.fillStyle='#EEF5EE';c.beginPath();c.roundRect(x-140,y,280,210,32);c.fill();
+   c.fillStyle='#3E8957';c.font='800 92px Fraunces, Georgia, serif';c.fillText(v,x,y+112);c.fillStyle='#4a524d';c.font='500 32px Outfit, sans-serif';c.fillText(l,x,y+170)});
   const quote=(d.ref[0]||'').trim();if(quote){const qt=quote.length>170?quote.slice(0,167).replace(/\s+\S*$/,'')+'…':quote;
-   c.fillStyle='#64D88B';c.font='800 120px Fraunces, Georgia, serif';c.fillText('“',W/2,1360);
-   c.fillStyle='#fff';c.font='italic 500 44px Fraunces, Georgia, serif';wrap(c,qt,W/2,1400,860,60)}
-  c.fillStyle='#fff';c.font='700 44px Outfit, sans-serif';c.fillText(full,W/2,1760);
-  c.fillStyle='rgba(255,255,255,.75)';c.font='500 32px Outfit, sans-serif';c.fillText(`${date} · quest.samaky.co`,W/2,1812);
+   c.fillStyle='#3E8957';c.font='800 120px Fraunces, Georgia, serif';c.fillText('“',W/2,1360);
+   c.fillStyle='#1A1A1A';c.font='italic 500 44px Fraunces, Georgia, serif';wrap(c,qt,W/2,1400,860,60)}
+  c.fillStyle='#1A1A1A';c.font='700 44px Outfit, sans-serif';c.fillText(full,W/2,1760);
+  c.fillStyle='#6b726e';c.font='500 32px Outfit, sans-serif';c.fillText(`${date} · quest.samaky.co`,W/2,1812);
   const url=cv.toDataURL('image/png'),blob=await new Promise(r=>cv.toBlob(r,'image/png')),fname=`Samaky-Quest-Recap-${full.replace(/[^A-Za-z0-9]+/g,'-')}.png`;
   const file=new File([blob],fname,{type:'image/png'});let canShare=false;try{canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
   $('#recbox').innerHTML=`<img src="${url}" alt="Your quest recap card" class="recimg"><div class="calb"><button class="btn sm" id="rsave">Save image</button>${canShare?`<button class="btn ghost sm" id="rshare">Share</button>`:''}</div>`;
