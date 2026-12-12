@@ -224,7 +224,7 @@ textarea:focus,input:focus{border-color:var(--g);outline:none}
 .fhd{display:flex;align-items:center;gap:14px;background:var(--g);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 var(--gd);margin-bottom:6px}
 .fhd .fht{flex:1;min-width:0}.fhd h2{font-size:26px;margin:0;line-height:1.1}.fhd p{margin:2px 0 0;color:var(--gold);font-weight:800;font-size:16px}
 .fin2 .note.fn{margin:6px 0 0;text-align:center}.fin2 .note.fn:empty{display:none}
-.fact .btn{margin-top:10px}.fother{display:block;margin:6px auto 0}
+.fin2 #pdf{margin-top:18px}.fact{margin-top:30px}.fact .btn{margin-top:12px}.fact .btn:first-child{margin-top:0}.fother{display:block;margin:6px auto 0}
 .ftiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .ftile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:10px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font:700 15px Outfit,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
 .ftile svg{color:var(--g)}.ftile:hover{border-color:var(--g)}
@@ -722,29 +722,17 @@ function finale(){const {q,n,d,p,date,id,full}=certData(),f=FOOD.find(x=>x.id===
  const rows=[['Meaningful work',d.pre[0]],['Give back means',d.pre[1]],['A kindness I received',d.pre[2]],['My thank-you letter',d.letter&&((d.letter.sal?d.letter.sal+' ':'')+d.letter.body)],['How today shaped my world view',d.ref[0]],[`Fulfillment ${d.fulfil}/5`,d.ref[1]],['Celebrated at',f?.name]];
  const txt=`Samaky Quest · ${q.name} · ${full}\n${xpOf(q.id)} XP · 2 verified hours at ${n.name} · Certificate ${id}\n\n`+rows.map(([a,b])=>`${a}: ${b}`).join('\n\n');
  const mail=`mailto:?subject=${encodeURIComponent('My Samaky Quest reflection: '+q.name)}&body=${encodeURIComponent(txt)}`;
- const fl=S.finLay||'A',CV=`<img src="${CANVAS_IMG}" alt="" width="24" height="24">`;
+ const CV=`<img src="${CANVAS_IMG}" alt="" width="24" height="24">`;
  const head=`<div class="fhd">${avatar(p,60)}<div class="fht"><h2>Quest complete!</h2><p>${xpOf(q.id)} XP · 2 verified hours</p></div>${npLogo(q.np,52)}</div>`;
  const pdf=`<button class="btn gold" id="pdf">Save certificate as PDF</button><p class="note fn" id="pdfn">Then upload it to Canvas as proof you finished.</p><div id="pdfimg"></div>`;
  const rec=`<p class="note fn" id="recn"></p><div id="recbox"></div>`;
- const lay={
-  A:()=>`${pdf}<div class="fact">
+ const body=()=>`${pdf}<div class="fact">
    <a class="btn ghost share sm" href="https://stthomas.instructure.com" target="_blank" rel="noopener">${CV}Upload to Canvas</a>
    <a class="btn ghost share sm" href="${mail}" target="_blank" rel="noopener">${icon('mail',20)}Share or email my responses</a>
    <button class="btn ghost share sm" id="recap">${icon('spark',20)}Make my recap card</button></div>${rec}
-   <button class="lnk fother" id="oq">Try another quest</button>`,
-  B:()=>`${pdf}<div class="ftiles">
-   <a class="ftile" href="https://stthomas.instructure.com" target="_blank" rel="noopener">${CV}<span>Upload to Canvas</span></a>
-   <a class="ftile" href="${mail}" target="_blank" rel="noopener">${icon('mail',24)}<span>Email my responses</span></a>
-   <button class="ftile" id="recap">${icon('spark',24)}<span>Recap card</span></button>
-   <button class="ftile" id="oq">${icon('compass',24)}<span>Another quest</span></button></div>${rec}`,
-  C:()=>`<ol class="fsteps"><li><span class="fsn">1</span><div><b>Save your certificate</b>${pdf}</div></li>
-   <li><span class="fsn">2</span><div><b>Upload it to Canvas</b><a class="btn ghost share sm" href="https://stthomas.instructure.com" target="_blank" rel="noopener">${CV}Open Canvas</a></div></li>
-   <li><span class="fsn">3</span><div><b>Share your day</b><div class="frow"><button class="btn ghost share sm" id="recap">${icon('spark',20)}Recap card</button><a class="btn ghost share sm" href="${mail}" target="_blank" rel="noopener">${icon('mail',20)}Email</a></div></div></li></ol>${rec}
-   <button class="lnk fother" id="oq">Try another quest</button>`};
- $('#layer').innerHTML=`<div class="sheet"><div class="sh fin2"><div class="shtop"><button class="x" id="cl" aria-label="Back to the trail">✕</button>
-  ${S.demo?`<span class="row" style="gap:6px;flex-wrap:wrap">${[['A','List'],['B','Tiles'],['C','Steps']].map(([k,l])=>`<button class="chip ${fl===k?'on':''}" data-fl="${k}">${k}. ${l}</button>`).join('')}</span>`:''}</div>
-  ${head}${lay[fl]()}</div></div>`;
- $$('[data-fl]').forEach(b=>b.onclick=()=>{S.finLay=b.dataset.fl;save();finale()});
+   <button class="lnk fother" id="oq">Try another quest</button>`;
+ $('#layer').innerHTML=`<div class="sheet"><div class="sh fin2"><div class="shtop"><button class="x" id="cl" aria-label="Back to the trail">✕</button></div>
+  ${head}${body()}</div></div>`;
  $('#cl').onclick=close;$('#oq').onclick=()=>{S.active=null;save();close()};
  $('#pdf').onclick=savePdf;$('#recap').onclick=makeRecap;
 }
