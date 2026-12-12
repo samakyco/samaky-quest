@@ -79,7 +79,7 @@ button{cursor:pointer}
 .letter small{color:var(--mute)}.letter h3{font-size:22px;margin:6px 0 14px}.letter p{font-family:Fraunces,serif;font-weight:400;font-size:17px;line-height:1.65;margin:0}
 @keyframes lup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .crib{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 var(--line);flex-wrap:wrap}
-.crib>div{flex:1;min-width:150px}.crib b{font-family:Fraunces,serif;font-size:20px}.crib p{margin:2px 0 0;color:var(--mute);font-size:14px}.crib .btn{width:auto;padding:12px 18px}
+.crib>div{flex:1;min-width:150px}.crib b{font-family:Fraunces,serif;font-size:20px}.crib p{margin:2px 0 0;color:var(--mute);font-size:14px}.crib .btn{width:auto;padding:12px 18px;margin:0;align-self:center}@media(max-width:560px){.crib .btn{width:100%}}
 .cmed{width:54px;height:54px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--k);box-shadow:inset 0 -3px 0 #d9a81f}
 .unit.ub{flex-wrap:wrap}.unit .cb{flex:1 0 100%;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px}
 @media(min-width:760px){.unit .cb{flex:0 0 auto;width:auto;margin:0;padding:14px 20px}.unit.ub{flex-wrap:nowrap}}
@@ -499,14 +499,11 @@ const L={
 function render(){
  if(!S.profile)return onboard();
  if(!S.active)return picker();
- const q=Q(),n=NP[q.np],ci=curIdx(),pct=Math.round(xpOf(q.id)/total*100),board=S.layout==='C',fin=ci>=STAGES.length,cs=S.certSpot||'A';
+ const q=Q(),n=NP[q.np],ci=curIdx(),pct=Math.round(xpOf(q.id)/total*100),board=S.layout==='C',fin=ci>=STAGES.length;
  const certA=()=>`<div class="wide" style="margin-top:12px"><div class="crib"><span class="cmed">${icon('award',30)}</span><div><b>Quest complete!</b><p>Your certificate is ready for Canvas.</p></div><button class="btn fin">Get my certificate</button></div></div>`;
- const certC=()=>`<div class="wide" style="margin-top:14px"><button class="cprev fin" aria-label="Open my certificate"><span class="cpi"><small>Certificate of completion</small><b>${esc(S.profile.first||S.profile.name||'')} ${esc(S.profile.last||'')}</b><span>${q.name}</span></span><span class="cpl">${icon('award',22)} Get my certificate →</span></button></div>`;
  $('#app').innerHTML=topbar()+`
  <div class="wide" style="padding-top:14px"><button class="back" id="bk">← All quests</button></div>
- ${fin&&cs==='A'?certA():''}<div class="unit ${fin&&cs==='B'?'ub':''}" style="margin-top:12px">${npLogo(q.np,64)}<div><div class="uhd"><h1>${q.name}</h1><span class="uxp">${xpOf(q.id)} / ${total} XP</span></div><div class="bar" style="margin-top:10px" aria-label="${pct}% complete"><i style="width:${Math.max(pct,3)}%"></i></div></div>${fin&&cs==='B'?`<button class="btn gold cb fin">${icon('award',22)} Get my certificate</button>`:''}</div>
- ${fin&&cs==='C'?certC():''}
- ${fin&&S.demo?`<div class="wide" style="margin-top:12px"><div class="demo" style="margin:0;flex-wrap:wrap;gap:8px">Certificate spot<span class="row" style="gap:6px">${[['A','Top ribbon'],['B','In quest card'],['C','Preview card']].map(([k,l])=>`<button class="chip ${cs===k?'on':''}" data-cs="${k}">${k}. ${l}</button>`).join('')}</span></div></div>`:''}
+ ${fin?certA():''}<div class="unit" style="margin-top:12px">${npLogo(q.np,64)}<div><div class="uhd"><h1>${q.name}</h1><span class="uxp">${xpOf(q.id)} / ${total} XP</span></div><div class="bar" style="margin-top:10px" aria-label="${pct}% complete"><i style="width:${Math.max(pct,3)}%"></i></div></div></div>
  ${S.demo&&ci<STAGES.length?`<div class="wide" style="margin-top:14px"><div class="demo" style="margin:0">Demo mode<button id="all">Complete everything</button></div></div>`:""}
  <div class="vrow"><span class="note" style="margin:0">${Math.min(ci+1,STAGES.length)} of ${STAGES.length} stages</span><button class="lnk" id="vw">${board?'Show cards':'See all'}</button></div>
  ${L[board?'C':'D']()}
@@ -520,7 +517,7 @@ function render(){
   if(cur)sc.scrollLeft=cur.getBoundingClientRect().left-sc.getBoundingClientRect().left+sc.scrollLeft-sc.clientWidth/2+cur.offsetWidth/2;
   $$('[data-sc]').forEach(b=>b.onclick=()=>sc.scrollBy({left:+b.dataset.sc*sc.clientWidth*.7,behavior:'smooth'}));
   sc.tabIndex=0;sc.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')sc.scrollBy({left:(e.key==='ArrowRight'?1:-1)*sc.clientWidth*.7,behavior:'smooth'})}}
- $$('.fin').forEach(b=>b.onclick=finale);$$('[data-cs]').forEach(b=>b.onclick=()=>{S.certSpot=b.dataset.cs;save();render()});
+ $$('.fin').forEach(b=>b.onclick=finale);
 }
 
 let tick;
