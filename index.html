@@ -454,7 +454,7 @@ function onboard(){const d=draft;
 
 function picker(){
  $('#app').innerHTML=topbar()+`<div class="wide" style="padding-top:22px"><h1 style="font-size:32px">Hi ${esc(S.profile.name)}, pick a quest</h1>
-  <p style="color:var(--mute)">Each quest is one January day with one nonprofit. Your progress in each one is saved.</p>
+  <p style="color:var(--mute)">Pick any quest to start. All your progress is saved automatically.</p>
   <div class="qgrid">${QUESTS.map(q=>{const x=xpOf(q.id),done=STAGES.filter(s=>S.q[q.id].done[s.id]).length;
    return `<button class="qc" data-q="${q.id}"><span class="qh">${npLogo(q.np,64)}<span class="tag" style="background:${q.color}1f;color:${q.color};margin:0">${q.cat}</span></span>
     <span class="qb"><h3>${q.name}</h3><p style="font-weight:600;color:var(--ink)">${NP[q.np].name}</p><p>${q.blurb}</p></span>
