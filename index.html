@@ -150,6 +150,10 @@ background:var(--g);box-shadow:0 8px 0 var(--gd),inset 0 -6px 0 rgba(0,0,0,.08);
 .foot{margin:18px 16px 0;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
 .foot h3{font-size:19px}.foot p{margin:4px 0 10px;color:var(--mute);font-size:15px}
 .btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:800;font-size:17px;box-shadow:0 5px 0 var(--gd);margin-top:16px}
+.btn.lockb{background:var(--lock);color:var(--mute);box-shadow:0 5px 0 var(--lockd);display:flex;align-items:center;justify-content:center;gap:6px}
+.pkban{display:flex;gap:10px;align-items:center;background:#f3f1ec;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;margin:4px 0 14px;font-size:15px;color:var(--ink)}.pkban svg{flex:none;color:var(--mute)}
+.pklock{width:84px;height:84px;border-radius:50%;background:var(--lock);color:var(--mute);display:grid;place-items:center;flex:none}
+ul.pk{margin:0 0 14px;padding-left:20px;line-height:1.5}ul.pk li{margin:5px 0}
 .btn:disabled{background:var(--lock);color:var(--mute);box-shadow:0 5px 0 var(--lockd);cursor:not-allowed}
 .btn.gold{background:var(--gold);color:var(--k);box-shadow:0 5px 0 var(--goldd)}
 .btn.ghost{background:transparent;color:var(--g);box-shadow:none;border:2px solid var(--line)}
@@ -292,7 +296,7 @@ const dirLogo=(o,sz)=>o.q?npLogo(o.q,sz):`<span class="nl dl" style="width:${sz}
 const MAPS=o=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${o.name}, ${o.city}, MN ${o.zip}`);
 const QUESTS=[
  {id:'biz',name:'Future Founders Quest',cat:'Business',np:'ja',color:'#2f5fb3',icon:'brief',blurb:'Coach kids as they run a business and manage money.'},
- {id:'edu',name:'Full Plates Quest',cat:'Food & Community',np:'shh',color:'#3E8957',icon:'apple',blurb:'Pack food for families and see how hunger affects learning.'},
+ {id:'edu',name:'Full Plates Quest',cat:'Hunger',np:'shh',color:'#3E8957',icon:'apple',blurb:'Pack food for families and see how hunger affects learning.'},
  {id:'cul',name:'Rondo Roots Quest',cat:'Culture',np:'hqb',color:'#b0283f',icon:'home',blurb:'Serve the Rondo community and learn the history behind it.'},
  {id:'hlth',name:'Lifeline Quest',cat:'Health',np:'rc',color:'#d1262f',icon:'hands',blurb:'Give blood, or help a donation day run smoothly.'},
  {id:'hous',name:'Groundbreakers Quest',cat:'Housing',np:'hab',color:'#c8641d',icon:'home',blurb:'Build homes side by side with future homeowners.'},
@@ -492,7 +496,7 @@ const L={
  D:()=>`<div class="cs" id="sc">${STAGES.map((s,i)=>{const k=st(i);return `<div class="sc ${k}" data-n="${i}">
    <div class="row" style="justify-content:space-between"><span class="ic">${icon(k==='done'?'check':k==='lock'?'lock':s.icon,40)}</span><span class="xp" style="font-size:15px;padding:5px 12px">${s.xp} XP</span></div>
    <span class="note" style="margin:0">Stage ${i+1} of ${STAGES.length}</span><h3>${s.name}</h3><p>${s.desc}</p>
-   <button class="btn ${k==='lock'?'':k==='done'?'ghost':'gold'}" data-i="${i}" ${k==='lock'?'disabled':''}>${k==='done'?'✓ Completed':k==='lock'?'Locked':'Start'}</button></div>`}).join('')}</div>
+   <button class="btn ${k==='lock'?'lockb':k==='done'?'ghost':'gold'}" data-i="${i}">${k==='done'?'✓ Completed':k==='lock'?`${icon('lock',18)} Locked · Preview`:'Start'}</button></div>`}).join('')}</div>
    <div class="dots">${STAGES.map((s,i)=>`<i class="${st(i)==='done'?'on':st(i)==='cur'?'cur':''}"></i>`).join('')}</div>
    <div class="nav"><button data-sc="-1" aria-label="Previous stage">←</button><button data-sc="1" aria-label="Next stage">→</button></div>`,
  E:()=>{const P=[[90,300],[250,170],[420,280],[560,150],[720,260],[900,140]];
@@ -522,7 +526,7 @@ function render(){
  wireTop();wireSave();
  if($('#all'))$('#all').onclick=()=>{const d=D(),t=Date.now();d.pre=[...DEMO.pre];d.follow=true;d.checkIn=d.checkIn||t-TWO_H;d.checkOut=d.checkOut||t;d.food=FOODQ[Q().id];d.ate=true;d.ref=[...DEMO.ref];d.fulfil=d.fulfil||5;d.letter=d.letter&&d.letter.sent?d.letter:{subj:LSUBJ,body:DEMO.letter(),sent:t};STAGES.forEach(st=>{d.done[st.id]=d.done[st.id]||t});save();render();finale()};
  $('#vw').onclick=()=>{S.layout=board?'D':'C';save();render()};
- $$('[data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;if(i>curIdx())return toast(`Finish ${STAGES[curIdx()].name} first to unlock ${STAGES[i].name}`);open(i)});
+ $$('[data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;i>curIdx()?peek(i):open(i)});
  const sc=$('#sc');
  if(sc){const cur=sc.querySelector(`[data-n="${Math.min(ci,STAGES.length-1)}"]`);
   if(cur)sc.scrollLeft=cur.getBoundingClientRect().left-sc.getBoundingClientRect().left+sc.scrollLeft-sc.clientWidth/2+cur.offsetWidth/2;
@@ -551,6 +555,28 @@ function sheet(i,body,canDone,fill){
  upd();return upd;
 }
 function close(){clearInterval(tick);$('#layer').innerHTML='';render();scrollTo(0,0)}
+function peekBody(i){const q=Q(),n=NP[q.np],id=STAGES[i].id,li=a=>`<ul class="pk">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(id==='disc')return `<p>Find <b>${esc(n.name)}</b> in the Samaky directory.</p>${li(['Read what they do and where they are','Follow them so you see their volunteer shifts','Browse other St. Paul and Minneapolis nonprofits too'])}`;
+ if(id==='pre')return `<p>Three short questions before your volunteer day. There are no wrong answers.</p>${li(PREQ.map(esc))}`;
+ if(id==='vol')return `<div class="card npc">${npLogo(q.np,56)}<div><h3 style="font-size:20px;line-height:1.2">${n.name}</h3><p class="note" style="margin:4px 0 0">${n.city}</p></div></div>
+  <p><b>What you’ll do:</b> ${esc(n.task)}</p>${prepCard(q,n)}<p class="note">On the day, you check in and out with your own QR code. Two verified hours complete the stage.</p>`;
+ if(id==='grat')return `<p>Write a short thank-you letter to the people at <b>${esc(NSHORT[q.np]||n.name)}</b> who hosted you.</p>${li([`It starts “Dear ${esc(n.name)},”`,'Share one moment that stayed with you','Seal it with the Samaky wax seal and send it'])}`;
+ if(id==='cel'){const f=FOOD.find(x=>x.id===FOODQ[q.id]),m=MAPPIN[f.id];return `<p>Celebrate with your crew after volunteering.</p><div class="card rest"><div class="map">${mapSvg(f)}</div><div style="padding:14px 16px"><h3 style="margin:0">${f.name}</h3><p class="note" style="margin:4px 0 0">${f.kind}<br>${f.addr}, MN ${m.zip}</p></div></div>`}
+ if(id==='ref')return `<p>Look back on your day with two questions and a quick rating.</p>${li([...REFQ.map(esc),'How fulfilled do you feel, from 1 to 5?'])}<p class="note">Finishing this stage unlocks your certificate.</p>`;
+ return ''}
+function peek(i){clearInterval(tick);const s=STAGES[i],c=curIdx(),cur=STAGES[c];
+ $('#layer').innerHTML=`<div class="sheet" role="dialog" aria-label="${s.name} preview"><div class="sh">
+  <div class="shtop"><button class="x" id="cl" aria-label="Back to the trail">✕</button><button class="hbtn" id="hm2" aria-label="Home">${icon('home',18)}Home</button><div class="steps">${STAGES.map((t,j)=>`<i class="${D().done[t.id]?'on':j===c?'cur':''}"></i>`).join('')}</div></div>
+  <div class="hero"><span class="pklock">${icon(s.icon,40)}</span><div class="ht"><h2>${s.name}</h2><span class="xp xs">+${s.xp} XP</span></div></div>
+  <div class="pkban">${icon('lock',18)}<span>Preview only. Finish <b>${cur.name}</b> to unlock this stage.</span></div>
+  <div id="bd">${peekBody(i)}</div>
+  <div class="row" style="gap:10px">${i>0?`<button class="btn ghost" style="flex:1" id="prv">← Back</button>`:''}${i+1<STAGES.length?`<button class="btn ghost" style="flex:1" id="nxt">Next →</button>`:''}</div>
+  <button class="btn" id="gocur">Go to ${cur.name}</button></div></div>`;
+ $('#cl').onclick=close;$('#hm2').onclick=goHome;
+ const go=j=>{j>curIdx()?peek(j):open(j);scrollTo(0,0)};
+ if($('#prv'))$('#prv').onclick=()=>go(i-1);if($('#nxt'))$('#nxt').onclick=()=>go(i+1);
+ $('#gocur').onclick=()=>{open(c)};wireCal(Q(),NP[Q().np]);
+}
 function open(i){({pre,disc,vol,grat,cel,ref})[STAGES[i].id](i);scrollTo(0,0)}
 function qs(list,key,i){return list.map((q,n)=>`<label class="q" for="${key}${n}">${n+1}. ${q}</label>
  <textarea id="${key}${n}" data-n="${n}" ${D().done[STAGES[i].id]?'readonly':''} placeholder="Write a few honest sentences…">${esc(D()[key][n])}</textarea><div class="cnt" id="${key}c${n}"></div>`).join('')}
