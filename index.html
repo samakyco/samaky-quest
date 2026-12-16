@@ -456,8 +456,8 @@ let draft={first:'',last:'',email:'',sid:'',skin:1,hairC:0,hair:0,shirt:0,acc:0,
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 function onboard(){const d=draft;
  $('#app').innerHTML=`<div class="top">${WM}</div><div class="sh" style="padding-top:18px">
-  <h1 style="font-size:36px">Samaky Quest</h1>
-  <p style="color:var(--mute)">Pick a quest, volunteer for a day, and earn XP from prework to reflection. Pilot with the University of St. Thomas.</p>
+  ${d._edit?`<button class="back" id="obk" style="margin-bottom:14px">← Back</button>`:`<h1 style="font-size:36px">Samaky Quest</h1>
+  <p style="color:var(--mute)">Pick a quest, volunteer for a day, and earn XP from prework to reflection. Pilot with the University of St. Thomas.</p>`}
   <div class="two"><div><label class="q" for="fn">First name <span class="req">*</span></label><input type="text" id="fn" value="${esc(d.first)}" autocomplete="given-name"></div>
   <div><label class="q" for="ln">Last name <span class="req">*</span></label><input type="text" id="ln" value="${esc(d.last)}" autocomplete="family-name"></div></div>
   <label class="q" for="em">School email <span class="req">*</span></label><input type="text" id="em" value="${esc(d.email)}" autocomplete="email" inputmode="email" placeholder="you@stthomas.edu">
@@ -480,7 +480,8 @@ function onboard(){const d=draft;
  $('#hm').onclick=()=>{draft={...draft};onboard();scrollTo(0,0)};
  $('#go').onclick=()=>{sync();const miss=[!d.first.trim()&&'first name',!d.last.trim()&&'last name',!okEmail(d.email)&&'a valid email'].filter(Boolean);
   if(miss.length){$('#err').textContent='Please add your '+miss.join(', ')+'.';$('#err').style.color='#c8324b';return}
-  S.profile={...d,first:d.first.trim(),last:d.last.trim(),name:d.first.trim(),email:d.email.trim(),sid:d.sid.trim()};delete S.profile._edit;save();render();scrollTo(0,0)};
+  S.profile={...d,first:d.first.trim(),last:d.last.trim(),name:d.first.trim(),email:d.email.trim(),sid:d.sid.trim()};delete S.profile._edit;delete S.profile._orig;save();render();scrollTo(0,0)};
+ if($('#obk'))$('#obk').onclick=()=>{S.profile=d._orig;save();render();scrollTo(0,0)};
  if($('#dm'))$('#dm').onclick=()=>{S.profile={maky:true,first:'Sophea',last:'Demo',name:'Sophea',email:'demo@stthomas.edu',sid:''};S.demo=true;save();render();scrollTo(0,0)};
 }
 
@@ -886,7 +887,7 @@ function profile(){const p=S.profile;
   <div style="text-align:center;margin-top:10px"><div style="display:flex;justify-content:center">${avatar(p,140)}</div><h2 style="font-size:30px;margin-top:12px">${esc(((p.first||p.name)+' '+(p.last||'')).trim())}</h2><p class="note">${esc(p.email||'')}${p.sid?' · ID '+esc(p.sid):''}</p><p style="color:var(--mute)">${allXp()} XP</p></div>
   <button class="btn ghost" id="ed">${p.maky?'Make my own avatar':'Edit my avatar'}</button>${p.maky?'':`<button class="btn ghost" id="mk">Use the default avatar</button>`}</div></div>`;
  $('#cl').onclick=close;
- $('#ed').onclick=()=>{draft={skin:1,hairC:0,hair:0,shirt:0,acc:0,bg:1,email:'',...p,maky:false,_edit:true};S.profile=null;$('#layer').innerHTML='';onboard()};
+ $('#ed').onclick=()=>{draft={skin:1,hairC:0,hair:0,shirt:0,acc:0,bg:1,email:'',...p,maky:false,_edit:true,_orig:p};S.profile=null;$('#layer').innerHTML='';onboard()};
  if($('#mk'))$('#mk').onclick=()=>{S.profile={...p,maky:true};save();close()};
 }
 render();
