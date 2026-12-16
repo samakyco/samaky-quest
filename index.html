@@ -353,7 +353,7 @@ const SKIN=['#fde3d3','#f6c9a8','#d9a07a','#a8714d','#6e4630'];
 const HAIRC=['#1A1A1A','#5a3825','#b9772f','#f3d26b','#e8603c','#6fb6e8'];
 const SHIRT=['#f47b4f','#f9a8c9','#8fb5e8','#ffd45c','#7cc49a','#ffffff','#9b8fd6'];
 const BGC=['#fbd96b','#c9def5','#b9dfc4','#f6c1d4','#b8b0de','#f2efe9'];
-const HAIRS=['Swoop','Curly','Long','Ponytail','Bun','Bob','Buzz'],ACC=['None','Glasses','Sunglasses','Earrings','Headband','Beanie','Necklace'];
+const HAIRS=['Short','Curly','Long','Ponytail','Bun','Bob','Buzz'],PICK={hair:[0,1,2,6],hairC:[0,1,2,3],shirt:[4,2,3,0],acc:[0,1]},ACC=['None','Glasses','Sunglasses','Earrings','Headband','Beanie','Necklace'];
 const LAYOUTS=[['C','Board game'],['D','Stage cards']];
 const XPI=[['seed3d','3D gold'],['emboss','Embossed gold'],['embossg','Embossed green'],['pillow','Puffy gold'],['badge','Embossed coin'],['seed3dg','3D green'],['sparkle','3D gold + sparkle']];
 const blankQ=()=>({done:{},pre:['','',''],ref:['',''],fulfil:0,follow:false,food:null,ate:false,checkIn:null,checkOut:null,photo:null,photos:[],letter:null});
@@ -374,7 +374,7 @@ new MutationObserver(()=>document.body.classList.toggle('modal',!!$('#layer').fi
 
 let uid=0;
 function maky(){return `<circle cx="50" cy="50" r="50" fill="#E8E8E8"/><circle cx="50" cy="40" r="14.5" fill="#9AA0A0"/><path d="M17 78Q50 47 83 78V100H17Z" fill="#9AA0A0"/>`}
-function kid(a){const sk=SKIN[a.skin]||SKIN[1],hc=HAIRC[a.hairC]||HAIRC[0],sh=SHIRT[a.shirt]||SHIRT[0],bg=BGC[a.bg??1],L='stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+function kid(a){const sk=SKIN[a.skin]||SKIN[1],hc=HAIRC[a.hairC]||HAIRC[0],sh=SHIRT[a.shirt]||SHIRT[0],bg='#fff',L='stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
  const back=[ '',
   '',
   `<path d="M30 46c0-17 9-25 20-25s20 8 20 25v22q0 8-8 8H38q-8 0-8-8z" fill="${hc}" ${L}/>`,
@@ -397,7 +397,7 @@ function kid(a){const sk=SKIN[a.skin]||SKIN[1],hc=HAIRC[a.hairC]||HAIRC[0],sh=SH
   `<path d="M33 36q17-10 34 0" fill="none" stroke="#F5C842" stroke-width="4" stroke-linecap="round"/><path d="M60 30l6-6 1 8zM60 30l8 2-6 4z" fill="#F5C842" ${L}/>`,
   `<path d="M31 40c1-13 9-20 19-20s18 7 19 20z" fill="#e8603c" ${L}/><rect x="29" y="36" width="42" height="7" rx="3.5" fill="#c94a2a" ${L}/>`,
   `<path d="M40 80q10 8 20 0" fill="none" stroke="#F5C842" stroke-width="2"/><circle cx="50" cy="86" r="2.5" fill="#F5C842" ${L}/>`][a.acc]||'';
- return `<circle cx="50" cy="50" r="50" fill="${bg}"/>${back}
+ return `<circle cx="50" cy="50" r="49" fill="${bg}" stroke="#E4E0D8" stroke-width="2"/>${back}
  <path d="M14 104c2-18 16-27 36-27s34 9 36 27z" fill="${sh}" ${L}/><path d="M43 77q7 8 14 0" fill="none" ${L}/>
  <path d="M44 64v12q6 4 12 0V64" fill="${sk}" ${L}/>
  <circle cx="31.5" cy="51" r="4" fill="${sk}" ${L}/><circle cx="68.5" cy="51" r="4" fill="${sk}" ${L}/>
@@ -466,11 +466,10 @@ function onboard(){const d=draft;
   ${d._edit?`<div class="maky">${avatar(d.maky?{maky:true}:d,88)}<div><b>${d.maky?'Default avatar':'Your own avatar'}</b><p class="note" style="margin:2px 0 0">${d.maky?'Make your own now or any time later.':'Looking good.'}</p></div></div>
   <button class="btn ghost sm" id="tog">${d.maky?'Make my own avatar instead':'Use the default avatar'}</button>
   ${d.maky?'':`<label class="q">Skin tone</label><div class="row">${SKIN.map((c,i)=>`<button class="sw ${d.skin==i?'on':''}" style="background:${c}" data-k="skin" data-v="${i}" aria-label="Skin tone ${i+1}"></button>`).join('')}</div>
-  <label class="q">Hair</label><div class="chips">${HAIRS.map((h,i)=>`<button class="chip ${d.hair==i?'on':''}" data-k="hair" data-v="${i}">${h}</button>`).join('')}</div>
-  <div class="row" style="margin-top:10px">${HAIRC.map((c,i)=>`<button class="sw ${d.hairC==i?'on':''}" style="background:${c}" data-k="hairC" data-v="${i}" aria-label="Hair colour ${i+1}"></button>`).join('')}</div>
-  <label class="q">Background</label><div class="row">${BGC.map((c,i)=>`<button class="sw ${(d.bg??1)==i?'on':''}" style="background:${c}" data-k="bg" data-v="${i}" aria-label="Background ${i+1}"></button>`).join('')}</div>
-  <label class="q">Shirt colour</label><div class="row">${SHIRT.map((c,i)=>`<button class="sw ${d.shirt==i?'on':''}" style="background:${c}" data-k="shirt" data-v="${i}" aria-label="Shirt colour ${i+1}"></button>`).join('')}</div>
-  <label class="q">Accessories</label><div class="chips">${ACC.map((h,i)=>`<button class="chip ${d.acc==i?'on':''}" data-k="acc" data-v="${i}">${h}</button>`).join('')}</div>`}`:''}
+  <label class="q">Hair</label><div class="chips">${PICK.hair.map(i=>`<button class="chip ${d.hair==i?'on':''}" data-k="hair" data-v="${i}">${HAIRS[i]}</button>`).join('')}</div>
+  <div class="row" style="margin-top:10px">${PICK.hairC.map(i=>`<button class="sw ${d.hairC==i?'on':''}" style="background:${HAIRC[i]}" data-k="hairC" data-v="${i}" aria-label="Hair colour ${i+1}"></button>`).join('')}</div>
+  <label class="q">Shirt colour</label><div class="row">${PICK.shirt.map(i=>`<button class="sw ${d.shirt==i?'on':''}" style="background:${SHIRT[i]}" data-k="shirt" data-v="${i}" aria-label="Shirt colour ${i+1}"></button>`).join('')}</div>
+  <label class="q">Glasses</label><div class="chips">${PICK.acc.map(i=>`<button class="chip ${d.acc==i?'on':''}" data-k="acc" data-v="${i}">${['No glasses','Glasses'][i]}</button>`).join('')}</div>`}`:''}
   <button class="btn" id="go">${d._edit?'Save my profile':'Start my quest'}</button>
   ${d._edit?'':`<button class="btn gold" id="dm">Try demo here</button>
   <p class="note">The demo fills in a sample student and adds shortcuts (Fill this stage, Complete this stage, Complete everything and Reset), so you can click through the whole day. You can change your avatar any time from your profile.</p>`}</div>`;
@@ -885,7 +884,7 @@ async function savePdf(){const b=$('#pdf'),note=$('#pdfn');b.disabled=true;b.tex
 function profile(){const p=S.profile;
  $('#layer').innerHTML=`<div class="sheet"><div class="sh"><div class="shtop"><button class="x" id="cl" aria-label="Close">✕</button></div>
   <div style="text-align:center;margin-top:10px"><div style="display:flex;justify-content:center">${avatar(p,140)}</div><h2 style="font-size:30px;margin-top:12px">${esc(((p.first||p.name)+' '+(p.last||'')).trim())}</h2><p class="note">${esc(p.email||'')}${p.sid?' · ID '+esc(p.sid):''}</p><p style="color:var(--mute)">${allXp()} XP</p></div>
-  <button class="btn ghost" id="ed">${p.maky?'Make my own avatar':'Edit my avatar'}</button>${p.maky?'':`<button class="btn ghost" id="mk">Use the default avatar</button>`}</div></div>`;
+  <button class="btn ghost" id="ed">Edit my profile</button>${p.maky?'':`<button class="btn ghost" id="mk">Use the default avatar</button>`}</div></div>`;
  $('#cl').onclick=close;
  $('#ed').onclick=()=>{draft={skin:1,hairC:0,hair:0,shirt:0,acc:0,bg:1,email:'',...p,maky:false,_edit:true,_orig:p};S.profile=null;$('#layer').innerHTML='';onboard()};
  if($('#mk'))$('#mk').onclick=()=>{S.profile={...p,maky:true};save();close()};
