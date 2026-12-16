@@ -165,6 +165,11 @@ ul.pk{margin:0 0 14px;padding-left:20px;line-height:1.5}ul.pk li{margin:5px 0}
 .btn.ghost{background:transparent;color:var(--g);box-shadow:none;border:2px solid var(--line)}
 .btn.sm{min-height:44px;font-size:15px;margin-top:8px}
 .btn.red{color:#c8324b}.demo{flex-wrap:wrap}.demo .row{margin-left:auto;flex-wrap:wrap}.demo .row button{margin-left:0}#dcs{background:var(--g)}
+.kbgm{position:fixed;inset:0;z-index:50;background:rgba(26,26,26,.45);display:grid;place-items:center;padding:18px;animation:up .25s ease-out}
+.kbgc{background:#fff;border-radius:22px;padding:22px 20px 18px;width:min(100%,420px);box-shadow:0 18px 40px rgba(0,0,0,.2)}.kbgc h2{font-size:24px}.kbgc ul{margin:16px 0 4px;padding-left:22px;line-height:1.5}.kbgc li{margin:7px 0}
+.dpick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--line);font-size:13px;color:var(--mute)}.dpick .chip{font-size:13px;min-height:30px;padding:2px 10px}
+.dpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dp{display:inline-flex;align-items:center;gap:6px;font:700 14px Outfit,sans-serif;padding:7px 14px;border-radius:999px;border:2px solid;background:#fff;cursor:pointer}.dp.g{color:var(--g);border-color:#bfe0c9}.dp.r{color:#c8324b;border-color:#f0c3cb}
+.dbar{margin:12px 0 0}.dbar .dbr{background:#c8324b}
 .dlinks{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}.dlinks .lnk{font-size:14px;min-height:32px}.dlinks .rl{color:#c8324b}
 .dcomp{display:block;margin:10px auto 0;font-size:14px}.btn.redb{background:#c8324b;color:#fff;box-shadow:0 5px 0 #96202f}
 .sheet{min-height:100vh;background:var(--bg);animation:up .28s ease-out}
@@ -191,7 +196,8 @@ textarea:focus,input:focus{border-color:var(--g);outline:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .dl{display:inline-flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:800;font-size:20px;border:0!important}
 .ctag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#4b4b4b;margin-right:6px}.ctag i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.dacts{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.dacts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:2px solid var(--line)}.dacts .link{white-space:nowrap}
+.ccat{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.02em;text-transform:uppercase}.ddesc{margin:10px 0 0;font-size:15px}
 .dcard h3{margin-top:6px;font-size:19px;line-height:1.25}
 .dcard .row>div{min-width:0}
 .chip{min-height:40px;padding:6px 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px;white-space:nowrap}
@@ -271,36 +277,44 @@ const NP={
   about:'Teaches young people money skills, work readiness and entrepreneurship, including JA BizTown, a kid-sized town where students run businesses for a day.',
   task:'Help run a JA BizTown day: coach student "employees", help at the bank and shop stations, and cheer on young CEOs.',
   addr:'Junior Achievement North, St. Paul, MN',
-  prep:['Dress business casual. You are a role model for the young CEOs.','Arrive 15 minutes early for a short volunteer briefing.','Eat before you go. Phones stay pocketed while students are working.']},
+  prep:['Dress business casual.','Arrive 15 minutes early.','Eat before you go.','Bring your phone, charged.']},
  shh:{name:'Second Harvest Heartland',city:'Brooklyn Park, MN',url:'https://www.2harvest.org/',pin:'7101',
   about:'One of the largest hunger-relief organizations in the Midwest, getting food to food shelves, schools and families across the region.',
   task:'Pack and sort food in the warehouse with your team, and learn how hunger affects students and families nearby.',
   addr:'Second Harvest Heartland, Brooklyn Park, MN',
-  prep:['Closed-toe shoes are a must on the warehouse floor.','Wear layers, tie back long hair and leave dangly jewelry at home.','Arrive 15 minutes early to check in and hear the safety briefing.']},
+  prep:['Wear closed-toe shoes.','Wear layers and tie back long hair.','Arrive 15 minutes early.','Bring your phone, charged.']},
  hqb:{name:'Hallie Q. Brown Community Center',city:'270 N Kent St, St. Paul, MN (Rondo)',url:'https://www.hallieqbrown.org/',pin:'1929',
   about:'A Rondo neighborhood anchor offering lifespan support, a Neighbor Choice food shelf, youth programs and Rondo history through its Legacy and Archives work.',
   task:'Support MLK Day season programs, help sort and shop for the food shelf, or help with youth activities, and learn Rondo’s story.',
   addr:'270 N Kent St, St. Paul, MN 55102',
-  prep:['Wear comfortable clothes and shoes you can move in.','Arrive 10 minutes early and come ready to listen and learn Rondo’s history.','Respect guests’ privacy. No photos of people at the food shelf.']},
+  prep:['Wear comfortable clothes and shoes.','Arrive 10 minutes early.','No photos of food shelf guests.','Bring your phone, charged.']},
  rc:{name:'American Red Cross',city:'100 S Robert St, St. Paul, MN (blood donation center)',url:'https://www.redcrossblood.org/',pin:'1881',
   about:'Collects and supplies about 40% of the nation’s blood, and helps families after disasters like home fires. One donation can help save more than one life.',
   task:'Donate blood (about an hour, start to finish), then spend the rest of your shift helping at the welcome and refreshment tables. Can’t donate? Help the whole shift.',
   addr:'Mary Coultrap Johnson Blood and Platelet Donation Center, 100 S Robert St, St. Paul, MN 55107',time:['120000','140000'],timeLbl:'12:00 to 2:00 PM',
-  prep:['Eat a full, iron-rich meal and drink extra water the day before and the morning of.','Bring a photo ID, and wear a shirt with sleeves that roll above the elbow.','Book your donation time at redcrossblood.org. Not feeling well? You can still help the whole shift.']},
+  prep:['Eat a full meal and drink extra water.','Bring a photo ID.','Wear sleeves that roll up.','Book a donation time online first.']},
  hab:{name:'Twin Cities Habitat for Humanity',city:'1954 University Ave W, St. Paul, MN',url:'https://www.tchabitat.org/',pin:'1985',
   about:'Builds and repairs affordable homes with future homeowners, who put in their own hours alongside volunteers, and runs ReStores that resell donated building supplies.',
   task:'Work with a build or repair crew, or at a ReStore, and meet the families who will call these homes their own.',
   addr:'Twin Cities Habitat for Humanity, 1954 University Ave W, St. Paul, MN 55104',
-  prep:['Wear sturdy closed-toe boots and warm layers. January build days can be cold.','Arrive 15 minutes early for the safety briefing. Tools and safety gear are provided.','Leave loose jewelry at home. Habitat shares the exact site address before the day.']},
+  prep:['Wear sturdy boots and warm layers.','Arrive 15 minutes early.','Leave loose jewelry at home.','Bring your phone, charged.']},
  mpc:{name:'Mississippi Park Connection',city:'St. Paul, MN (Mississippi National River and Recreation Area)',url:'https://www.parkconnection.org/',pin:'1988',
   about:'The official nonprofit partner of the Mississippi National River and Recreation Area, caring for the river’s parks with volunteers and National Park Service rangers.',
   task:'Help with winter park care like clearing invasive buckthorn, or support a winter river program with park rangers.',
   addr:'Mississippi Park Connection, St. Paul, MN',
-  prep:['Dress for winter outdoors: boots, hat, gloves and warm layers.','Bring a water bottle and a snack.','Arrive early to meet the ranger. The exact meeting spot is shared before the day.']}};
+  prep:['Dress warm: boots, hat and gloves.','Bring water and a snack.','Arrive early to meet the park ranger.','Bring your phone, charged.']}};
 const DIR=[{"name":"Friends of the Mississippi River","desc":"Environmental education and outdoor nature learning","cause":"Environment","city":"St. Paul","zip":"55107","ein":"411763226","site":"https://www.fmr.org","vol":"","feat":true},{"name":"Literacy Minnesota","desc":"Literacy, reading help and reading encouragement programs","cause":"Education","city":"St. Paul","zip":"55114","ein":"237217182","site":"https://www.literacymn.org","vol":"","feat":true},{"name":"Open Arms of Minnesota","desc":"Services promoting independence for specific populations","cause":"Health","city":"Minneapolis","zip":"55404","ein":"411681317","site":"https://www.openarmsmn.org","vol":"https://www.openarmsmn.org/volunteer/volunteer-individuals","feat":true},{"name":"The Food Group Minnesota Inc","desc":"Food bank and food pantry services","cause":"Food","city":"New Hope","zip":"55428","ein":"411246504","site":"https://www.thefoodgroupmn.org","vol":"","feat":true},{"name":"Bridging Incorporated","desc":"General nonprofit organization with no listed cause area","cause":"Other","city":"Bloomington","zip":"55420","ein":"411725396","site":"","vol":"","feat":true},{"name":"Mississippi Park Connection","desc":"Water conservation and watershed protection programs","cause":"Environment","city":"St. Paul","zip":"55101","ein":"870786530","site":"https://www.parkconnection.org","vol":"https://www.parkconnection.org/volunteer","feat":true,"q":"mpc"},{"name":"Twin Cities Habitat for Humanity","desc":"Housing rehabilitation and home repair programs","cause":"Housing","city":"St. Paul","zip":"55104","ein":"363363171","site":"https://www.tchabitat.org","vol":"https://www.tchabitat.org/volunteer/individual/ongoing-positions","feat":true,"q":"hab"},{"name":"Simpson Housing Services Inc","desc":"General nonprofit organization with no listed cause area","cause":"Other","city":"Minneapolis","zip":"55405","ein":"411759477","site":"https://www.simpsonhousing.org","vol":"","feat":true},{"name":"Second Harvest Heartland","desc":"Food bank and food pantry services","cause":"Food","city":"Brooklyn Park","zip":"55428","ein":"237417654","site":"https://www.2harvest.org","vol":"https://volunteer.2harvest.org","q":"shh","feat":true},{"name":"Keystone Community Services","desc":"Nonprofit sports training serving the community","cause":"Human services","city":"St. Paul","zip":"55104","ein":"410693924","site":"https://keystoneservices.org/","vol":"https://keystoneservices.org/volunteer/","feat":true},{"name":"Big Brothers Big Sisters Twin Cities","desc":"Big Brothers Big Sisters youth mentoring","cause":"Youth","city":"Minneapolis","zip":"55411","ein":"320017737","site":"https://www.bigstwincities.org","vol":"https://www.bigstwincities.org/volunteer/","feat":true},{"name":"Junior Achievement USA","desc":"Nonprofit international economic development programs serving the community","cause":"Global","city":"St. Paul","zip":"55112","ein":"411424988","site":"https://www.janorth.org","vol":"","q":"ja"},{"name":"Hallie Q Brown Community Center Incorporated","desc":"Neighborhood centers and settlement houses","cause":"Human services","city":"St. Paul","zip":"55102","ein":"410693846","site":"https://www.hallieqbrown.org","vol":"","q":"hqb"},{"name":"American Red Cross","desc":"Blood donation and disaster relief","cause":"Health","city":"St. Paul","zip":"55107","ein":"530196605","site":"https://www.redcrossblood.org","vol":"https://www.redcross.org/volunteer","q":"rc"}];
 const CC={"Food":"#e0703f","Human services":"#6d93cf","Health":"#dc6b7a","Housing":"#c99a45","Animals":"#a17ccb","Environment":"#57b07a","Youth":"#f2b72e","Education":"#4aa7b8","Arts & culture":"#d965a6","Community":"#5fb3a3","Global":"#5fbccd","Other":"#86a297"};
 const initials=n=>n.replace(/\b(of|the|and|for|inc|incorporated)\b/gi,'').split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('');
 const dirLogo=(o,sz)=>o.q?npLogo(o.q,sz):`<span class="nl dl" style="width:${sz}px;height:${sz}px;background:${CC[o.cause]||'#86a297'}22;color:${CC[o.cause]||'#86a297'}">${initials(o.name)}</span>`;
+const DIR6=[
+ {q:'ja',cause:'Youth',desc:'Money skills, careers and entrepreneurship for K–12 students, including JA BizTown.',street:'1745 University Ave W',city:'St. Paul',zip:'55104',site:'https://www.janorth.org'},
+ {q:'shh',cause:'Hunger',desc:'One of the Midwest’s largest hunger-relief organizations.',street:'7101 Winnetka Ave N',city:'Brooklyn Park',zip:'55428',site:'https://www.2harvest.org'},
+ {q:'hqb',cause:'Community',desc:'Rondo’s community center, with a food shelf and youth programs.',street:'270 N Kent St',city:'St. Paul',zip:'55102',site:'https://www.hallieqbrown.org'},
+ {q:'rc',cause:'Health',desc:'Blood donation and disaster relief across Minnesota.',street:'100 S Robert St',city:'St. Paul',zip:'55107',site:'https://www.redcrossblood.org'},
+ {q:'hab',cause:'Housing',desc:'Builds and repairs affordable homes with future homeowners.',street:'1954 University Ave W',city:'St. Paul',zip:'55104',site:'https://www.tchabitat.org'},
+ {q:'mpc',cause:'Environment',desc:'Cares for the Mississippi River’s national park with rangers.',street:'111 Kellogg Blvd E',city:'St. Paul',zip:'55101',site:'https://www.parkconnection.org'}];
+const DIRS=o=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(`${NP[o.q].name}, ${o.street}, ${o.city}, MN ${o.zip}`);
 const MAPS=o=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${o.name}, ${o.city}, MN ${o.zip}`);
 const QUESTS=[
  {id:'biz',name:'Future Founders Quest',cat:'Business',np:'ja',color:'#2f5fb3',icon:'brief',blurb:'Coach kids as they run a business and manage money.'},
@@ -481,10 +495,17 @@ function picker(){
  wireTop();wireSave();
  $$('.qc').forEach(b=>b.onclick=()=>{S.active=b.dataset.q;save();render();scrollTo(0,0)});
 }
+function demoBox(){const ds=S.dsty||'A',ce=S.active&&curIdx()<STAGES.length;
+ const pick=`<div class="dpick">Shortcut style:${[['A','Text links'],['B','Small pills'],['C','Demo bar']].map(([k,l])=>`<button class="chip ${ds===k?'on':''}" data-ds="${k}">${k}. ${l}</button>`).join('')}</div>`;
+ const v={A:`<div class="dlinks"><span>Demo:</span>${ce?`<button class="lnk" id="all">Complete everything</button>`:''}<button class="lnk rl" id="rsa">Reset</button></div>`,
+  B:`<div class="dpills">${ce?`<button class="dp g" id="all">${icon('check',16)} Complete everything</button>`:''}<button class="dp r" id="rsa">↺ Reset</button></div>`,
+  C:`<div class="demo dbar">Demo mode<span class="row" style="gap:8px">${ce?`<button id="all">Complete everything</button>`:''}<button id="rsa" class="dbr">Reset</button></span></div>`};
+ return v[ds]+pick}
 function saveBox(){return `<div class="foot"><h3>Your progress is saved</h3><p>${S.saved?`Last saved ${tm(S.saved)}. `:''}Everything stays on this device, so you can close the page and pick up where you left off.</p>
- ${S.demo?`<div class="dlinks"><span>Demo:</span>${S.active&&curIdx()<STAGES.length?`<button class="lnk" id="all">Complete everything</button>`:''}<button class="lnk rl" id="rsa">Reset</button></div>`:''}<p class="note" id="rsn"></p></div>`}
+ ${S.demo?demoBox():''}<p class="note" id="rsn"></p></div>`}
 function wireSave(){
  const arm=(b,msg,fn)=>{let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='Tap again to reset';$('#rsn').textContent=msg;return}fn()}};
+ $$('[data-ds]').forEach(b=>b.onclick=()=>{S.dsty=b.dataset.ds;save();const y=scrollY;render();scrollTo(0,y)});
  if($('#rsa'))arm($('#rsa'),'This clears all your quests and your avatar on this device.',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
 }
 
@@ -560,8 +581,8 @@ function sheet(i,body,canDone,fill){
  if($('#nxt'))$('#nxt').onclick=()=>open(i+1);
  const dn=$('#dn'),upd=()=>{if(dn)dn.disabled=!canDone()};
  if($('#fill'))$('#fill').onclick=()=>{fill();save();open(i);toast('Filled in. Now tap Complete stage.')};
- if($('#dcs'))$('#dcs').onclick=()=>{demoDone(i);toast(`+${s.xp} XP · ${s.name} complete`);i+1<STAGES.length?open(s.id==='pre'?i:i+1):(close(),finale())};
- if(dn)dn.onclick=()=>{if(!canDone())return;D().done[s.id]=Date.now();save();toast(`+${s.xp} XP · ${s.name} complete`);i+1<STAGES.length?open(s.id==='pre'?i:i+1):(close(),finale())};
+ if($('#dcs'))$('#dcs').onclick=()=>{demoDone(i);toast(`+${s.xp} XP · ${s.name} complete`);after(i)};
+ if(dn)dn.onclick=()=>{if(!canDone())return;D().done[s.id]=Date.now();save();toast(`+${s.xp} XP · ${s.name} complete`);after(i)};
  upd();return upd;
 }
 function close(){clearInterval(tick);$('#layer').innerHTML='';render();scrollTo(0,0)}
@@ -571,9 +592,14 @@ function demoDone(upTo){const d=D(),t=Date.now();STAGES.slice(0,upTo+1).forEach(
  if(k==='grat'&&!(d.letter&&d.letter.sent))d.letter={sal:`Dear ${NP[Q().np].name},`,subj:LSUBJ,body:DEMO.letter(),sent:t};
  if(k==='cel'){d.food=FOODQ[Q().id];d.ate=true}if(k==='ref'){if(d.ref.some(x=>x.trim().length<MIN))d.ref=[...DEMO.ref];d.fulfil=d.fulfil||5}
  d.done[k]=d.done[k]||t});save()}
+function after(i){if(i+1<STAGES.length){open(i+1);if(STAGES[i].id==='disc')kbgPop()}else{close();finale()}}
+function kbgPop(){const q=Q(),n=NP[q.np],w=document.createElement('div');w.className='kbgm';w.setAttribute('role','dialog');w.setAttribute('aria-label','Know before you go');
+ w.innerHTML=`<div class="kbgc"><div class="row" style="gap:12px;flex-wrap:nowrap">${npLogo(q.np,48)}<div><h2>Know before you go</h2><p class="note" style="margin:2px 0 0">${n.name}</p></div></div>
+  <ul>${n.prep.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" id="kbgok">Got it</button></div>`;
+ document.body.append(w);const x=()=>w.remove();w.querySelector('#kbgok').onclick=x;w.onclick=e=>{if(e.target===w)x()}}
 function peekBody(i){const q=Q(),n=NP[q.np],id=STAGES[i].id,li=a=>`<ul class="pk">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(id==='disc')return `<p>Find <b>${esc(n.name)}</b> in the Samaky directory.</p>${li(['Read what they do and where they are','Follow them so you see their volunteer shifts','Browse other St. Paul and Minneapolis nonprofits too'])}`;
- if(id==='pre')return `<p>Three short questions before your volunteer day. There are no wrong answers.</p>${li(PREQ.map(esc))}<p class="note">After you finish, you’ll get a Know before you go list and calendar buttons.</p>`;
+ if(id==='pre')return `<p>Three short questions before your volunteer day. There are no wrong answers.</p>${li(PREQ.map(esc))}`;
  if(id==='vol')return `<div class="card npc">${npLogo(q.np,56)}<div><h3 style="font-size:20px;line-height:1.2">${n.name}</h3><p class="note" style="margin:4px 0 0">${n.city}</p></div></div>
   <p><b>What you’ll do:</b> ${esc(n.task)}</p><p class="note">${CHECK[q.id]?'Before you leave, you ask your volunteer coordinator a quick question and enter their answer to confirm your attendance.':'On the day, you check in and out with your own QR code. Two verified hours complete the stage.'}</p>`;
  if(id==='grat')return `<p>Write a short thank-you letter to the people at <b>${esc(NSHORT[q.np]||n.name)}</b> who hosted you.</p>${li([`It starts “Dear ${esc(n.name)},”`,'Share one moment that stayed with you','Seal it with the Samaky wax seal and send it'])}`;
@@ -591,7 +617,7 @@ function peek(i){clearInterval(tick);const s=STAGES[i],c=curIdx(),cur=STAGES[c];
  $('#cl').onclick=close;$('#hm2').onclick=goHome;
  const go=j=>{j>curIdx()?peek(j):open(j);scrollTo(0,0)};
  if($('#prv'))$('#prv').onclick=()=>go(i-1);if($('#nxt'))$('#nxt').onclick=()=>go(i+1);
- $('#gocur').onclick=()=>{open(c)};if($('#pkdone'))$('#pkdone').onclick=()=>{demoDone(i);toast(`${s.name} complete (demo)`);i+1<STAGES.length?open(s.id==='pre'?i:i+1):(close(),finale())};wireCal(Q(),NP[Q().np]);
+ $('#gocur').onclick=()=>{open(c)};if($('#pkdone'))$('#pkdone').onclick=()=>{demoDone(i);toast(`${s.name} complete (demo)`);after(i)};wireCal(Q(),NP[Q().np]);
 }
 function open(i){({pre,disc,vol,grat,cel,ref})[STAGES[i].id](i);scrollTo(0,0)}
 function qs(list,key,i){return list.map((q,n)=>`<label class="q" for="${key}${n}">${n+1}. ${q}</label>
@@ -600,27 +626,24 @@ function bindQs(key,upd){const len=n=>D()[key][n].trim().length;
  const paint=n=>{const c=$('#'+key+'c'+n),l=len(n);c.textContent=l>=MIN?'✓ Nice':`${Math.max(0,MIN-l)} more characters`;c.className='cnt'+(l>=MIN?' ok':'')};
  $$(`textarea[id^="${key}"]`).forEach(t=>{const n=+t.dataset.n;paint(n);t.oninput=()=>{D()[key][n]=t.value;save();paint(n);upd()}});
  return ()=>D()[key].every((_,n)=>len(n)>=MIN)}
-function pre(i){let ok=()=>false;const upd=sheet(i,()=>D().done.pre?`<p class="pdone">${icon('check',20)}<span><b>Prework complete.</b> Here’s what to know before your volunteer day. You can come back to it anytime.</span></p>${prepCard(Q(),NP[Q().np])}<h3 class="pansh">Your answers</h3>${qs(PREQ,'pre',i)}`:`<p>Answer all three before the trip. There are no wrong answers. Your reflection at the end looks back at these.</p>${qs(PREQ,'pre',i)}`,()=>ok(),()=>{D().pre=[...DEMO.pre]});ok=bindQs('pre',upd);wireCal(Q(),NP[Q().np]);upd()}
+function pre(i){let ok=()=>false;const upd=sheet(i,()=>`<p>Answer all three before the trip. There are no wrong answers. Your reflection at the end looks back at these.</p>${qs(PREQ,'pre',i)}`,()=>ok(),()=>{D().pre=[...DEMO.pre]});ok=bindQs('pre',upd);upd()}
 
-function disc(i){const q=Q(),mine=q.np;let filt='All',srch='';
+function disc(i){const q=Q(),mine=q.np;let srch='';
  S.fol=S.fol||{};
- const list=[DIR.find(o=>o.q===mine),...DIR.filter(o=>o.q!==mine&&o.feat)];
- const isF=o=>o.q===mine?!!D().follow:!!S.fol[o.ein];
- const cards=()=>list.filter(o=>(filt==='All'||o.cause===filt)&&[o.name,o.desc,o.cause,o.city,o.zip,o.q?NP[o.q].name:''].join(' ').toLowerCase().includes(srch.toLowerCase().trim())).map(o=>{const me=o.q===mine,nm=o.q?NP[o.q].name:o.name;
-  return `<div class="card dcard">
-   <div class="row" style="gap:14px;flex-wrap:nowrap">${dirLogo(o,56)}<div><span class="ctag"><i style="background:${CC[o.cause]||'#86a297'}"></i>${o.cause}</span>
-   <h3>${nm}</h3><p class="note" style="margin-top:2px">${o.city}, MN ${o.zip}</p></div></div>
-   <p style="margin:8px 0 0;font-size:15px">${o.desc}</p>
-   <div class="dacts"><button class="chip ${isF(o)?'on':''}" data-fo="${o.ein}" title="${isF(o)?'Tap to unfollow':'Follow'}">${isF(o)?'✓ Following':'+ Follow'}</button>
-    <a class="link" href="${o.site||'https://www.google.com/search?q='+encodeURIComponent(o.name+' '+o.city+' MN')}" target="_blank" rel="noopener">${o.site?'Website':'Find website'} ↗</a>
-    <a class="link" href="${MAPS(o)}" target="_blank" rel="noopener">Directions ↗</a>
-    ${o.vol?`<a class="link" href="${o.vol}" target="_blank" rel="noopener">Volunteer ↗</a>`:''}</div></div>`}).join('')||'<p class="note">No nonprofits match that yet. Try fewer words or clear a filter.</p>';
+ const list=[DIR6.find(o=>o.q===mine),...DIR6.filter(o=>o.q!==mine)];
+ const isF=o=>o.q===mine?!!D().follow:!!S.fol[o.q];
+ const cards=()=>list.filter(o=>[NP[o.q].name,o.desc,o.cause,o.city,o.zip].join(' ').toLowerCase().includes(srch.toLowerCase().trim())).map(o=>`<div class="card dcard">
+   <div class="row" style="gap:14px;flex-wrap:nowrap">${npLogo(o.q,56)}<div><span class="ccat">${o.cause}</span><h3>${NP[o.q].name}</h3><p class="note" style="margin-top:2px">${o.street}, ${o.city}, MN ${o.zip}</p></div></div>
+   <p class="ddesc">${o.desc}</p>
+   <div class="dacts"><button class="chip ${isF(o)?'on':''}" data-fo="${o.q}" title="${isF(o)?'Tap to unfollow':'Follow'}">${isF(o)?'✓ Following':'+ Follow'}</button>
+    <a class="link" href="${o.site}" target="_blank" rel="noopener">Website ↗</a>
+    <a class="link" href="${DIRS(o)}" target="_blank" rel="noopener">Directions ↗</a></div></div>`).join('')||'<p class="note">No nonprofits match that. Try fewer words.</p>';
  const upd=sheet(i,()=>`<p>Find <b>${NP[mine].name}</b>, read about them, and follow them to complete this stage.</p>
-  <input type="search" id="srch" placeholder="Search nonprofits, causes or cities" aria-label="Search the directory">
+  <input type="search" id="srch" placeholder="Search nonprofits, causes or cities" aria-label="Search nonprofits">
   <div id="list">${cards()}</div>
-  <p class="note">These are the nonprofits featured in the Samaky directory. <a class="link" href="https://samaky.co/directory/" target="_blank" rel="noopener">Browse all nonprofits on Samaky ↗</a></p>`,()=>D().follow,()=>{D().follow=true});
- const bind=()=>$$('[data-fo]').forEach(b=>b.onclick=()=>{const o=list.find(x=>x.ein===b.dataset.fo);
-   if(o.q===mine)D().follow=!D().follow;else S.fol[o.ein]=!S.fol[o.ein];
+  <p class="note"><a class="link" href="https://samaky.co/directory/" target="_blank" rel="noopener">Browse all nonprofits on Samaky ↗</a></p>`,()=>D().follow,()=>{D().follow=true});
+ const bind=()=>$$('[data-fo]').forEach(b=>b.onclick=()=>{const k=b.dataset.fo;
+   if(k===mine)D().follow=!D().follow;else S.fol[k]=!S.fol[k];
    save();$('#list').innerHTML=cards();bind();upd()});bind();
  $('#srch').oninput=e=>{srch=e.target.value;$('#list').innerHTML=cards();bind()};
 }
