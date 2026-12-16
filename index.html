@@ -569,9 +569,9 @@ function sheet(i,body,canDone,fill){
   <div class="hero">${avatar(S.profile,84)}<div class="ht"><h2>${s.name}</h2><span class="xp xs">${done?'✓ ':'+'}${s.xp} XP</span></div></div>
   ${S.demo&&!done&&fill?`<div class="demo">Demo mode<span class="row" style="gap:8px"><button id="fill">Fill this stage</button><button id="dcs">Complete this stage</button></span></div>`:''}
   <div id="bd">${body()}</div>
+  ${done?'':`<button class="btn" id="dn">Complete stage · +${s.xp} XP</button>`}
   <div class="row" style="gap:10px">${i>0?`<button class="btn ghost" style="flex:1" id="prv">← Back</button>`:''}
-   ${done&&i+1<STAGES.length?`<button class="btn ghost" style="flex:1" id="nxt">Next →</button>`:''}</div>
-  ${done?'':`<button class="btn" id="dn">Complete stage · +${s.xp} XP</button>`}</div></div>`;
+   ${done&&i+1<STAGES.length?`<button class="btn ghost" style="flex:1" id="nxt">Next →</button>`:''}</div></div></div>`;
  $('#cl').onclick=close;$('#hm2').onclick=goHome;
  if($('#prv'))$('#prv').onclick=()=>open(i-1);
  if($('#nxt'))$('#nxt').onclick=()=>open(i+1);
@@ -608,8 +608,8 @@ function peek(i){clearInterval(tick);const s=STAGES[i],c=curIdx(),cur=STAGES[c];
   <div class="hero"><span class="pklock">${icon(s.icon,40)}</span><div class="ht"><h2>${s.name}</h2><span class="xp xs">+${s.xp} XP</span></div></div>
   <div class="pkban">${icon('lock',18)}<span>Preview only. Finish <b>${cur.name}</b> to unlock this stage.</span></div>
   <div id="bd">${peekBody(i)}</div>
-  <div class="row" style="gap:10px">${i>0?`<button class="btn ghost" style="flex:1" id="prv">← Back</button>`:''}${i+1<STAGES.length?`<button class="btn ghost" style="flex:1" id="nxt">Next →</button>`:''}</div>
-  <button class="btn" id="gocur">Go to ${cur.name}</button>${S.demo?`<button class="lnk dcomp" id="pkdone">Demo: complete this stage</button>`:''}</div></div>`;
+  <button class="btn" id="gocur">Go to ${cur.name}</button>
+  <div class="row" style="gap:10px">${i>0?`<button class="btn ghost" style="flex:1" id="prv">← Back</button>`:''}${i+1<STAGES.length?`<button class="btn ghost" style="flex:1" id="nxt">Next →</button>`:''}</div>${S.demo?`<button class="lnk dcomp" id="pkdone">Demo: complete this stage</button>`:''}</div></div>`;
  $('#cl').onclick=close;$('#hm2').onclick=goHome;
  const go=j=>{j>curIdx()?peek(j):open(j);scrollTo(0,0)};
  if($('#prv'))$('#prv').onclick=()=>go(i-1);if($('#nxt'))$('#nxt').onclick=()=>go(i+1);
@@ -845,7 +845,7 @@ async function makeRecap(){const b=$('#recap'),note=$('#recn'),orig=b.innerHTML;
   const url=cv.toDataURL('image/png'),blob=await new Promise(r=>cv.toBlob(r,'image/png')),fname=`Samaky-Quest-Recap-${full.replace(/[^A-Za-z0-9]+/g,'-')}.png`;
   const file=new File([blob],fname,{type:'image/png'});let canShare=false;try{canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
   $('#recbox').innerHTML=`<img src="${url}" alt="Your quest recap card" class="recimg"><div class="calb"><button class="btn sm" id="rsave">Save image</button>${canShare?`<button class="btn ghost sm" id="rshare">Share</button>`:''}</div>`;
-  note.textContent='Story-sized, ready for Instagram or Snapchat. Press and hold the image to save it on a phone.';
+  note.textContent='Story-sized and ready to share. Press and hold to save.';
   $('#rsave').onclick=async()=>saveFile(fname,'image/png',new Uint8Array(await blob.arrayBuffer()),note,'Saved. Post it to your story and tag Samaky.');
   if($('#rshare'))$('#rshare').onclick=()=>navigator.share({files:[file],title:'My Samaky Quest',text:`I finished the ${q.name} with ${n.name}!`}).catch(()=>{});
  }catch(e){note.textContent='The recap card couldn’t be made here. Try again, or take a screenshot.'}
