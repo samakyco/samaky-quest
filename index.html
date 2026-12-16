@@ -786,7 +786,7 @@ function cel(i){const d=D(),f=FOOD.find(x=>x.id===FOODQ[Q().id]);d.food=f.id;sav
  sheet(i,()=>`<p>Celebrate with your crew after volunteering.</p>
   <div class="card rest"><div class="map">${mapSvg(f)}</div>
    <div class="rinfo"><h3>${f.name}</h3><p>${f.kind}</p><p>${f.addr}, MN ${MAPPIN[f.id].zip} · ${f.walk}</p>
-   <div class="dacts"><a class="link" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Open in Maps ↗</a><a class="link" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('University of St. Thomas, 2115 Summit Ave, St. Paul, MN')}&destination=${q}" target="_blank" rel="noopener">Directions from St. Thomas ↗</a></div></div></div>`,()=>true);
+   <div class="dacts"><a class="link" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Open in Maps ↗</a></div></div></div>`,()=>true);
 }
 function ref(i){let ok=()=>false;const d=D();
  const upd=sheet(i,()=>`<p>Look back at your day. Here's what you wrote this morning:</p>
