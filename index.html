@@ -256,6 +256,7 @@ textarea:focus,input:focus{border-color:var(--g);outline:none}
 .scan{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-top:12px}
 .share{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#fff!important;color:var(--ink)!important}
 .maky{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-top:16px}
+.lk{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:6px}.lsel{display:flex;align-items:center;gap:14px;margin-bottom:14px}.lsel b{font-size:18px}.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.lgrid button{border:3px solid transparent;background:none;border-radius:50%;padding:2px;cursor:pointer;aspect-ratio:1;display:flex;align-items:center;justify-content:center;min-height:0}.lgrid button svg{width:100%;height:100%}.lgrid button.on{border-color:var(--g)}.lgrid .lcust{border:2px dashed #cfc8bb;background:#FCFAF6;font-size:26px;color:var(--g)}.lgrid .lcust.on{border:3px solid var(--g);background:var(--soft)}.ldrop{margin-top:12px;padding-top:4px;border-top:1px solid var(--line)}.ldrop.anim{animation:ldd .2s}@keyframes ldd{from{opacity:0;transform:translateY(-6px)}}.lstp{display:flex;align-items:center;gap:10px;margin-top:10px}.lstp b{width:84px;font-size:14px}.lstp .lval{flex:1;text-align:center;font-weight:600;background:#FCFAF6;border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;justify-content:center;align-items:center;min-height:44px}.lstp button{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.ldot{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,0,0,.2);display:inline-block}#lsur{margin-top:14px;width:100%}
 </style>
 </head>
 <body>
@@ -454,6 +455,20 @@ const wireTop=()=>{$('#me').onclick=profile;if($('#hm'))$('#hm').onclick=goHome;
 
 let draft={first:'',last:'',email:'',sid:'',skin:1,hairC:0,hair:0,shirt:0,acc:0,bg:1,maky:true};
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
+const LOOKS=[{skin:1,hair:1,hairC:0,shirt:4,acc:0},{skin:4,hair:6,hairC:0,shirt:2,acc:1},{skin:2,hair:2,hairC:1,shirt:3,acc:0}];
+const LROWS=[['hair','Hair'],['hairC','Hair colour'],['skin','Skin'],['shirt','Shirt'],['acc','Glasses']];
+const lkVal=(d,k)=>k==='hair'?HAIRS[d.hair]:k==='acc'?(d.acc?'Glasses':'No glasses'):`<span class="ldot" style="background:${(k==='skin'?SKIN:k==='hairC'?HAIRC:SHIRT)[d[k]]}"></span>`;
+const lkRows=d=>LROWS.map(([k,l])=>`<div class="lstp"><b>${l}</b><button type="button" data-ls="${k}" data-d="-1" aria-label="Previous ${l}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lval">${lkVal(d,k)}</div><button type="button" data-ls="${k}" data-d="1" aria-label="Next ${l}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`).join('');
+function lkStep(d,k,dir){const L=k==='skin'?[0,1,2,3,4]:PICK[k],i=L.indexOf(d[k]);d[k]=L[(i<0?0:i+dir+L.length)%L.length]}
+function lookUI(d){if(d._pick===undefined)d._pick=LOOKS.findIndex(l=>Object.keys(l).every(k=>l[k]===d[k]));const pk=d._pick;
+ return `<label class="q">Pick a look</label><div class="lk"><div class="lsel" id="lsel">${avatar(d,84)}<div><b>${pk===3?'Make it yours':pk<0?'Pick a look you like':'Nice pick!'}</b><div class="note" style="margin:2px 0 0">${pk===3?'Use the arrows below.':'Or tap to customize your own look'}</div></div></div>
+ <div class="lgrid">${LOOKS.map((l,i)=>`<button type="button" data-lk="${i}" class="${i===pk?'on':''}" aria-label="Look ${i+1}">${avatar(l,100)}</button>`).join('')}<button type="button" data-lk="3" class="lcust ${pk===3?'on':''}" aria-label="Customize your own look" aria-expanded="${pk===3}">✎</button></div>
+ ${pk===3?`<div class="ldrop${d._anim?' anim':''}">${lkRows(d)}</div>`:''}<button type="button" class="btn gold sm" id="lsur">Surprise me</button></div>`}
+function wireLook(d,sync){const soft=()=>{$('#lsel svg').outerHTML=avatar(d,84);$$('.lstp').forEach(r=>{r.querySelector('.lval').innerHTML=lkVal(d,r.querySelector('[data-ls]').dataset.ls)})};
+ $$('[data-lk]').forEach(b=>b.onclick=()=>{sync();const i=+b.dataset.lk;if(i===3){d._pick=d._pick===3?-1:3;d._anim=d._pick===3}else{d._pick=i;Object.assign(d,LOOKS[i])}d.maky=false;const y=scrollY;onboard();scrollTo(0,y);d._anim=false});
+ $$('[data-ls]').forEach(b=>b.onclick=()=>{lkStep(d,b.dataset.ls,+b.dataset.d);soft()});
+ $('#lsur').onclick=()=>{d.skin=Math.floor(Math.random()*5);for(const k of ['hair','hairC','shirt','acc'])d[k]=PICK[k][Math.floor(Math.random()*PICK[k].length)];d.maky=false;
+  if(d._pick===3){soft();return}sync();d._pick=-1;const y=scrollY;onboard();scrollTo(0,y)}}
 function onboard(){const d=draft;
  $('#app').innerHTML=`<div class="top">${WM}</div><div class="sh" style="padding-top:18px">
   ${d._edit?`<button class="back" id="obk" style="margin-bottom:14px">← Back</button>`:`<h1 style="font-size:36px">Samaky Quest</h1>
@@ -463,23 +478,16 @@ function onboard(){const d=draft;
   <label class="q" for="em">School email <span class="req">*</span></label><input type="text" id="em" value="${esc(d.email)}" autocomplete="email" inputmode="email" placeholder="you@stthomas.edu">
   <label class="q" for="sid">Student ID <span style="font-weight:500;color:var(--mute)">(optional)</span></label><input type="text" id="sid" value="${esc(d.sid)}" inputmode="numeric">
   <p class="note" id="err"></p>
-  ${d._edit?`<div class="maky">${avatar(d.maky?{maky:true}:d,88)}<div><b>${d.maky?'Default avatar':'Your own avatar'}</b><p class="note" style="margin:2px 0 0">${d.maky?'Make your own now or any time later.':'Looking good.'}</p></div></div>
-  <button class="btn ghost sm" id="tog">${d.maky?'Make my own avatar instead':'Use the default avatar'}</button>
-  ${d.maky?'':`<label class="q">Skin tone</label><div class="row">${SKIN.map((c,i)=>`<button class="sw ${d.skin==i?'on':''}" style="background:${c}" data-k="skin" data-v="${i}" aria-label="Skin tone ${i+1}"></button>`).join('')}</div>
-  <label class="q">Hair</label><div class="chips">${PICK.hair.map(i=>`<button class="chip ${d.hair==i?'on':''}" data-k="hair" data-v="${i}">${HAIRS[i]}</button>`).join('')}</div>
-  <div class="row" style="margin-top:10px">${PICK.hairC.map(i=>`<button class="sw ${d.hairC==i?'on':''}" style="background:${HAIRC[i]}" data-k="hairC" data-v="${i}" aria-label="Hair colour ${i+1}"></button>`).join('')}</div>
-  <label class="q">Shirt colour</label><div class="row">${PICK.shirt.map(i=>`<button class="sw ${d.shirt==i?'on':''}" style="background:${SHIRT[i]}" data-k="shirt" data-v="${i}" aria-label="Shirt colour ${i+1}"></button>`).join('')}</div>
-  <label class="q">Glasses</label><div class="chips">${PICK.acc.map(i=>`<button class="chip ${d.acc==i?'on':''}" data-k="acc" data-v="${i}">${['No glasses','Glasses'][i]}</button>`).join('')}</div>`}`:''}
+  ${d._edit?lookUI(d):''}
   <button class="btn" id="go">${d._edit?'Save my profile':'Start my quest'}</button>
   ${d._edit?'':`<button class="btn gold" id="dm">Try demo here</button>
   <p class="note">The demo fills in a sample student and adds shortcuts (Fill this stage, Complete this stage, Complete everything and Reset), so you can click through the whole day. You can change your avatar any time from your profile.</p>`}</div>`;
  const sync=()=>{d.first=$('#fn').value;d.last=$('#ln').value;d.email=$('#em').value;d.sid=$('#sid').value};
- $$('[data-k]').forEach(b=>b.onclick=()=>{sync();d[b.dataset.k]=+b.dataset.v;onboard()});
- if($('#tog'))$('#tog').onclick=()=>{sync();d.maky=!d.maky;onboard()};
+ if(d._edit)wireLook(d,sync);
  $('#hm').onclick=()=>{draft={...draft};onboard();scrollTo(0,0)};
  $('#go').onclick=()=>{sync();const miss=[!d.first.trim()&&'first name',!d.last.trim()&&'last name',!okEmail(d.email)&&'a valid email'].filter(Boolean);
   if(miss.length){$('#err').textContent='Please add your '+miss.join(', ')+'.';$('#err').style.color='#c8324b';return}
-  S.profile={...d,first:d.first.trim(),last:d.last.trim(),name:d.first.trim(),email:d.email.trim(),sid:d.sid.trim()};delete S.profile._edit;delete S.profile._orig;save();render();scrollTo(0,0)};
+  S.profile={...d,first:d.first.trim(),last:d.last.trim(),name:d.first.trim(),email:d.email.trim(),sid:d.sid.trim()};delete S.profile._edit;delete S.profile._orig;delete S.profile._pick;delete S.profile._anim;save();render();scrollTo(0,0)};
  if($('#obk'))$('#obk').onclick=()=>{S.profile=d._orig;save();render();scrollTo(0,0)};
  if($('#dm'))$('#dm').onclick=()=>{S.profile={maky:true,first:'Sophea',last:'Demo',name:'Sophea',email:'demo@stthomas.edu',sid:''};S.demo=true;save();render();scrollTo(0,0)};
 }
