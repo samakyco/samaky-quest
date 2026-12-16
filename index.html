@@ -890,10 +890,13 @@ async function savePdf(){const b=$('#pdf'),note=$('#pdfn');b.disabled=true;b.tex
  b.disabled=false;b.textContent='Save certificate as PDF';
 }
 function profile(){const p=S.profile;
- $('#layer').innerHTML=`<div class="sheet"><div class="sh"><div class="shtop"><button class="x" id="cl" aria-label="Close">✕</button></div>
+ $('#layer').innerHTML=`<div class="sheet"><div class="top">${WM}</div><div class="sh" style="padding-top:18px"><button class="back" id="cl">← Back</button>
   <div style="text-align:center;margin-top:10px"><div style="display:flex;justify-content:center">${avatar(p,140)}</div><h2 style="font-size:30px;margin-top:12px">${esc(((p.first||p.name)+' '+(p.last||'')).trim())}</h2><p class="note">${esc(p.email||'')}${p.sid?' · ID '+esc(p.sid):''}</p><p style="color:var(--mute)">${allXp()} XP</p></div>
-  <button class="btn ghost" id="ed">Edit my profile</button>${p.maky?'':`<button class="btn ghost" id="mk">Use the default avatar</button>`}</div></div>`;
- $('#cl').onclick=close;
+  <button class="btn ghost" id="ed">Edit my profile</button>${p.maky?'':`<button class="btn ghost" id="mk">Use the default avatar</button>`}
+  <button class="btn ghost" id="so" style="color:#c8324b;margin-top:28px">Sign out</button><p class="note" id="son" style="text-align:center"></p></div></div>`;
+ $('#cl').onclick=close;$('#layer #hm').onclick=goHome;
+ let soArmed=false;$('#so').onclick=()=>{if(!soArmed){soArmed=true;$('#so').textContent='Tap again to sign out';$('#so').style.background='#c8324b';$('#so').style.color='#fff';$('#son').textContent='Signing out clears your quests, progress and profile on this device.';return}
+  try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
  $('#ed').onclick=()=>{draft={skin:1,hairC:0,hair:0,shirt:0,acc:0,bg:1,email:'',...p,maky:false,_edit:true,_orig:p};S.profile=null;$('#layer').innerHTML='';onboard()};
  if($('#mk'))$('#mk').onclick=()=>{S.profile={...p,maky:true};save();close()};
 }
