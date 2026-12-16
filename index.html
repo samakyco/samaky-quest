@@ -567,9 +567,9 @@ function sheet(i,body,canDone,fill){
 function close(){clearInterval(tick);$('#layer').innerHTML='';render();scrollTo(0,0)}
 function peekBody(i){const q=Q(),n=NP[q.np],id=STAGES[i].id,li=a=>`<ul class="pk">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(id==='disc')return `<p>Find <b>${esc(n.name)}</b> in the Samaky directory.</p>${li(['Read what they do and where they are','Follow them so you see their volunteer shifts','Browse other St. Paul and Minneapolis nonprofits too'])}`;
- if(id==='pre')return `<p>Three short questions before your volunteer day. There are no wrong answers.</p>${li(PREQ.map(esc))}`;
+ if(id==='pre')return `<p>Three short questions before your volunteer day. There are no wrong answers.</p>${li(PREQ.map(esc))}${prepCard(q,n)}`;
  if(id==='vol')return `<div class="card npc">${npLogo(q.np,56)}<div><h3 style="font-size:20px;line-height:1.2">${n.name}</h3><p class="note" style="margin:4px 0 0">${n.city}</p></div></div>
-  <p><b>What you’ll do:</b> ${esc(n.task)}</p>${prepCard(q,n)}<p class="note">${CHECK[q.id]?'Before you leave, you ask your volunteer coordinator a quick question and enter their answer to confirm your attendance.':'On the day, you check in and out with your own QR code. Two verified hours complete the stage.'}</p>`;
+  <p><b>What you’ll do:</b> ${esc(n.task)}</p><p class="note">${CHECK[q.id]?'Before you leave, you ask your volunteer coordinator a quick question and enter their answer to confirm your attendance.':'On the day, you check in and out with your own QR code. Two verified hours complete the stage.'}</p>`;
  if(id==='grat')return `<p>Write a short thank-you letter to the people at <b>${esc(NSHORT[q.np]||n.name)}</b> who hosted you.</p>${li([`It starts “Dear ${esc(n.name)},”`,'Share one moment that stayed with you','Seal it with the Samaky wax seal and send it'])}`;
  if(id==='cel'){const f=FOOD.find(x=>x.id===FOODQ[q.id]),m=MAPPIN[f.id];return `<p>Celebrate with your crew after volunteering.</p><div class="card rest"><div class="map">${mapSvg(f)}</div><div style="padding:14px 16px"><h3 style="margin:0">${f.name}</h3><p class="note" style="margin:4px 0 0">${f.kind}<br>${f.addr}, MN ${m.zip}</p></div></div>`}
  if(id==='ref')return `<p>Look back on your day with two questions and a quick rating.</p>${li([...REFQ.map(esc),'How fulfilled do you feel, from 1 to 5?'])}<p class="note">Finishing this stage unlocks your certificate.</p>`;
@@ -594,7 +594,7 @@ function bindQs(key,upd){const len=n=>D()[key][n].trim().length;
  const paint=n=>{const c=$('#'+key+'c'+n),l=len(n);c.textContent=l>=MIN?'✓ Nice':`${Math.max(0,MIN-l)} more characters`;c.className='cnt'+(l>=MIN?' ok':'')};
  $$(`textarea[id^="${key}"]`).forEach(t=>{const n=+t.dataset.n;paint(n);t.oninput=()=>{D()[key][n]=t.value;save();paint(n);upd()}});
  return ()=>D()[key].every((_,n)=>len(n)>=MIN)}
-function pre(i){let ok=()=>false;const upd=sheet(i,()=>`<p>Answer all three before the trip. There are no wrong answers. Your reflection at the end looks back at these.</p>${qs(PREQ,'pre',i)}`,()=>ok(),()=>{D().pre=[...DEMO.pre]});ok=bindQs('pre',upd);upd()}
+function pre(i){let ok=()=>false;const upd=sheet(i,()=>`<p>Answer all three before the trip. There are no wrong answers. Your reflection at the end looks back at these.</p>${qs(PREQ,'pre',i)}${prepCard(Q(),NP[Q().np])}`,()=>ok(),()=>{D().pre=[...DEMO.pre]});ok=bindQs('pre',upd);wireCal(Q(),NP[Q().np]);upd()}
 
 function disc(i){const q=Q(),mine=q.np;let filt='All',srch='';
  S.fol=S.fol||{};
@@ -625,7 +625,6 @@ function vol(i){const q=Q(),n=NP[q.np],p=S.profile,d=D();if(CHECK[q.id])return a
  const left=()=>d.checkIn?Math.max(0,TWO_H-(Date.now()-d.checkIn)):TWO_H;
  const fmt=ms=>{const m=Math.ceil(ms/60000);return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`};
  const body=()=>`<div class="card npc">${npLogo(q.np,56)}<div><h3 style="font-size:20px;line-height:1.2">${n.name}</h3><p class="note" style="margin:4px 0 0">${n.city}</p></div></div>
-  ${d.checkOut?'':prepCard(q,n)}
   <div class="qrs"><p><b>Show this code to the volunteer lead</b> when you arrive and again when you leave. They scan it to verify your attendance.</p>
   <div class="qr" aria-label="Your check-in QR code">${qrSvg(code)}</div><p class="note" style="margin:0">Quest ID ${id}</p></div>
   ${!d.checkIn?`<div class="card ck"><b>1. Check in</b><p class="note">Volunteer lead: scan the code, then enter your site PIN.</p>
@@ -638,7 +637,7 @@ function vol(i){const q=Q(),n=NP[q.np],p=S.profile,d=D();if(CHECK[q.id])return a
  const scanBtn=w=>`<label class="btn ghost sm scan"><input type="file" accept="image/*" capture="environment" id="scan" hidden>${icon('camera',20)} Take a photo of the site's QR code to check ${w}</label><p class="note" id="scn"></p>`;
   const upd=sheet(i,body,()=>!!d.checkOut,()=>{d.checkIn=Date.now()-TWO_H;d.checkOut=Date.now()});
  const stamp=()=>{if(!d.checkIn)d.checkIn=Date.now();else d.checkOut=Date.now();save();$('#bd').innerHTML=body();wire();upd()};
- const wire=()=>{wireCal(q,n);const b=$('#pinb');if(b)b.onclick=()=>{if($('#pin').value!==n.pin)return toast('That PIN doesn’t match this site');stamp()};
+ const wire=()=>{const b=$('#pinb');if(b)b.onclick=()=>{if($('#pin').value!==n.pin)return toast('That PIN doesn’t match this site');stamp()};
   const f=$('#scan');if(f)f.onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#scn').textContent='Reading the code…';
    try{const txt=await readQR(file);
     if(txt===`SAMAKY-SITE|${q.np.toUpperCase()}`){stamp();toast(d.checkOut?'Checked out with the site code':'Checked in with the site code')}
@@ -672,10 +671,10 @@ function askVol(i){const q=Q(),n=NP[q.np],d=D(),kind=CHECK[q.id],A=ASK[q.np],sel
   :A.mc.map(([qq,o],k)=>`<p class="mcq">${k+1}. ${qq}</p><div class="mcg" data-q="${k}">${o.map((x,j)=>`<button class="${sel[k]===j?'on':''}" data-j="${j}">${x}</button>`).join('')}</div>`).join('');
  const proto=kind==='color'?`Prototype answer for this site: ${A.color}.`:`Prototype answers for this site: ${A.mc.map(m=>m[1][m[2]]).join(', ')}.`;
  const body=()=>`${npCard}${d.checkOut?`<div class="card okc"><div class="oks">${icon('check',40)}</div><h3>Attendance confirmed!</h3><p>You talked with your volunteer coordinator at ${esc(NSHORT[q.np]||n.name)}, so your 2 hours count.</p><span class="okt">✓ Verified on site · ${tm(d.checkOut)}</span></div>`
-  :`${prepCard(q,n)}<div class="card ck">${askHead}${form()}<button class="btn" id="aB" ${lockLeft()?'disabled':''}>Confirm attendance</button><p class="note" id="aMsg" style="margin:0">${lockLeft()?`Three tries used. Try again in ${Math.ceil(lockLeft()/60000)} min, after you ask your coordinator.`:''}</p></div>
+  :`<div class="card ck">${askHead}${form()}<button class="btn" id="aB" ${lockLeft()?'disabled':''}>Confirm attendance</button><p class="note" id="aMsg" style="margin:0">${lockLeft()?`Three tries used. Try again in ${Math.ceil(lockLeft()/60000)} min, after you ask your coordinator.`:''}</p></div>
   <p class="note">${proto} Each site sets its own answers when it signs up.</p>`}`;
  const upd=sheet(i,body,()=>!!d.checkOut,()=>{d.checkIn=Date.now()-TWO_H;d.checkOut=Date.now()});
- const wire=()=>{wireCal(q,n);const b=$('#aB');if(!b)return;
+ const wire=()=>{const b=$('#aB');if(!b)return;
   $$('.mcg').forEach(g=>g.querySelectorAll('button').forEach(x=>x.onclick=()=>{sel[g.dataset.q]=+x.dataset.j;save();g.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x))}));
   const msg=t=>{const m=$('#aMsg');m.textContent=t;m.style.color='#c8324b'};
   const go=()=>{if(lockLeft())return;let ok;
